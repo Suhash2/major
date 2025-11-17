@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Career Compass - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #007bff, #6f42c1);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            overflow: hidden;
+            padding-top: 80px;
+            animation: bgShift 10s ease-in-out infinite alternate;
+        }
+        @keyframes bgShift {
+            0% { background: linear-gradient(135deg, #007bff, #6f42c1); }
+            100% { background: linear-gradient(135deg, #00c6ff, #ff4ecd); }
+        }
+        .navbar {
+            position: fixed; top: 0; left: 0;
+            width: 100%; background: rgba(111, 66, 193, 0.2);
+            backdrop-filter: blur(10px);
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 50px; border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .navbar-logo a {
+            font-size: 1.5em; font-weight: 800; color: white; text-decoration: none;
+        }
+        .navbar-links { list-style: none; display: flex; margin: 0; padding: 0; }
+        .navbar-links li { margin-left: 35px; }
+        .navbar-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05em;
+            padding-bottom: 5px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        .navbar-links a:hover { color: white; }
+        .navbar-links a::after {
+            content: ''; position: absolute; bottom: 0; left: 0;
+            width: 0; height: 2px; background-color: #ffcc00;
+            transition: width 0.3s ease;
+        }
+        .navbar-links a:hover::after { width: 100%; }
+        .container { animation: fadeIn 1s ease-out; padding: 20px; }
+        h1 { font-size: 4em; margin-bottom: 0; font-weight: 800; text-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        p { font-size: 1.5em; margin-bottom: 50px; font-weight: 300; opacity: 0.9; }
+        .button {
+            background-color: #fff; color: #6f42c1;
+            text-decoration: none; padding: 18px 45px;
+            border-radius: 50px; font-weight: 600; font-size: 1.3em;
+            transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(0,0,0,0.25);
+        }
+        .button:hover {
+            background-color: #ffcc00; color: #333;
+            transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-logo">
+            <a href="{{ url_for('home') }}">Career Compass ✨</a>
+        </div>
+        <ul class="navbar-links">
+            <!-- 🔧 FIXED this line -->
+            <li><a href="{{ url_for('upload_resume') }}">Resume Match</a></li>
+            <li><a href="{{ url_for('upload_resume') }}" class="button">Get Started 🚀</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>Find Your Direction</h1>
+        <p>AI-powered job matching to guide your career path.</p>
+        <a href="{{ url_for('upload_resume') }}" class="button">Get Started 🚀</a>
+    </div>
+</body>
+</html>

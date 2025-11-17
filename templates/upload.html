@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Resume</title>
+</head>
+<body style="font-family: Arial; background-color: #f3f3ff; text-align: center; padding-top: 100px;">
+    <h1>Upload Your Resume</h1>
+    <form action="{{ url_for('upload_resume') }}" method="POST" enctype="multipart/form-data">
+        <input type="file" name="resume" required><br><br>
+        <button type="submit">Upload</button>
+    </form>
+    <br>
+    <a href="{{ url_for('dashboard') }}">⬅ Back to Dashboard</a>
+</body>
+</html>

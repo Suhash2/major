@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Job Recommendations - Career Compass</title>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            width: 80%;
+            margin: 50px auto;
+            padding: 40px;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            color: #ffeb3b;
+        }
+
+        .score {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #4caf50;
+            margin: 10px 0;
+        }
+
+        .job-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 10px auto;
+            width: 60%;
+            transition: all 0.3s ease;
+        }
+
+        .job-card:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        a {
+            color: #ffeb3b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            color: #fff;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #e0e0e0;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎯 AI-Powered Job Recommendations</h1>
+        <h2>Hello, {{ email }}</h2>
+
+        <p>Your mood category: <b>{{ mood }}</b></p>
+        <p>CGPA Category: <b>{{ category }}</b></p>
+        <p class="score">💡 Sentiment Score: {{ sentiment_score }}</p>
+
+        <h3>🧠 Top AI-Suggested Jobs:</h3>
+        {% if jobs %}
+            <p style="color:#ffeb3b; font-weight:600;">
+               Showing top {{ jobs|length if jobs|length < 5 else 5 }} recommendations ranked by AI 🤖
+            </p>
+        {% endif %}
+
+            
+        <div class="footer">
+            <a href="/dashboard">⬅ Back to Dashboard</a> |
+             {% if jobs %}
+                 <a href="/recommended_jobs" style="color: #ffeb3b; font-weight: bold;">💼 View All Jobs</a> |
+             {% endif %}
+             <a href="/logout">Logout</a>
+         </div>
+
+    </div>
+</body>
+</html>

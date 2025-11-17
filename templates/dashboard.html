@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Career Compass</title>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(120deg, #00b4db, #0083b0);
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            text-align: center;
+            padding: 50px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 15px;
+            width: 60%;
+            margin: 20px auto;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ffeb3b;
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #fff;
+            color: #000;
+        }
+
+        canvas {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 10px;
+        }
+
+        footer {
+            margin-top: 30px;
+            color: #eee;
+            font-size: 0.9em;
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <h1>👋 Welcome, {{ email }}</h1>
+
+        <div class="info-box">
+            <p><b>🎓 CGPA:</b> {{ cgpa }}</p>
+            <p><b>📊 Category:</b> {{ category }}</p>
+            <p><b>💬 Latest Sentiment Score:</b> {{ sentiment_score }}</p>
+        </div>
+
+    <div>
+        <a href="/upload_resume" class="btn">📁 Upload Resume</a>
+        <a href="/sentiment_test" class="btn">🧠 Take Sentiment Test</a>
+        <a href="/recommended_jobs" class="btn">💼 View Recommended Jobs</a>
+        <a href="/logout" class="btn">🚪 Logout</a>
+    </div>
+
+
+        <h3>📈 Sentiment History</h3>
+        <canvas id="sentimentChart" width="400" height="200"></canvas>
+
+        <footer>Career Compass © 2025 | Powered by AI Recommendations</footer>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('sentimentChart').getContext('2d');
+        const historyData = {{ history|tojson }};
+        const scores = historyData.map(item => item.sentiment_score);
+        const labels = historyData.map((_, i) => `Attempt ${i + 1}`);
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Sentiment Score Over Time',
+                    data: scores,
+                    borderColor: '#ffeb3b',
+                    fill: false,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 1
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
