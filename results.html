@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Job Recommendations - Career Compass</title>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #a669e9, #608ddb);
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            width: 80%;
+            margin: 50px auto;
+            padding: 40px;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 { font-size: 2em; margin-bottom: 10px; }
+        h2 { color: #ffeb3b; }
+        .score { font-size: 1.5em; color: #4caf50; font-weight: bold; }
+
+        .footer { margin-top: 30px; color: #e0e0e0; font-size: 0.9em; }
+
+        canvas {
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            margin-top: 30px;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎯 AI-Powered Job Recommendations</h1>
+        <h2>Hello, {{ email }}</h2>
+
+        <p>Your mood category: <b>{{ mood }}</b></p>
+        <p>CGPA Category: <b>{{ category }}</b></p>
+        <p class="score">💡 Sentiment Score: {{ sentiment_score }}</p>
+
+        <h2>📊 Sentiment Analysis Breakdown</h2>
+        <p>Below is the sentiment score for each question you answered.</p>
+
+        <!-- Dynamic Chart -->
+        <canvas id="sentimentChart" width="400" height="200"></canvas>
+
+        <h3>🧠 Top AI-Suggested Jobs:</h3>
+        {% if jobs %}
+            <p style="color:#ffeb3b; font-weight:600;">
+                Showing top {{ jobs|length if jobs|length < 5 else 5 }} recommendations ranked by AI 🤖
+            </p>
+        {% endif %}
+
+        <div class="footer">
+            <a href="/dashboard">⬅ Back to Dashboard</a> |
+            {% if jobs %}
+                <a href="/recommended_jobs" style="color: #ffeb3b; font-weight: bold;">💼 View All Jobs</a> |
+            {% endif %}
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const scores = {{ per_question_scores | tojson }};
+        const labels = scores.map((_, i) => "Q" + (i + 1));
+
+        const ctx = document.getElementById('sentimentChart').getContext('2d');
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: "Sentiment Score (-1 to +1)",
+                    data: scores,
+                    backgroundColor: "rgba(255, 235, 59, 0.8)",
+                    borderColor: "#fff",
+                    borderWidth: 2,
+                    borderRadius: 6,
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        min: -1,
+                        max: 1,
+                        title: {
+                            display: true,
+                            text: "Sentiment Score"
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>

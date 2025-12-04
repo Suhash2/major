@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>AI Sentiment Test - Career Compass</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(120deg, #00c6ff, #0072ff);
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 18px;
+            width: 76%;
+            margin: 30px auto;
+            padding: 28px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+            text-align: left;
+        }
+        h1 { text-align:center; font-size: 28px; margin-bottom: 6px;}
+        p { text-align:center; color: #e7f6ff; margin-top:0; }
+        form { margin-top: 12px; }
+        label { display:block; margin: 12px 0 6px; font-weight:600; color:#fff; }
+        textarea {
+            width: 100%;
+            min-height: 70px;
+            border-radius: 10px;
+            border: none;
+            padding: 10px;
+            font-size: 15px;
+            resize: vertical;
+        }
+        .btn {
+            display:inline-block;
+            margin: 18px auto 8px;
+            background:#ffeb3b;
+            color:#222;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-weight:700;
+            border: none;
+            cursor:pointer;
+        }
+        .footer { margin-top:12px; text-align:center; color:#e0f8ff; }
+        @media (max-width:800px){
+            .container { width: 94%; padding: 18px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💬 Sentiment Assessment Test</h1>
+        <p>Please answer honestly — each small paragraph helps the AI understand your mindset.</p>
+
+        <form action="/submit_sentiment" method="POST">
+            <label for="q1">1) How do you feel about your current learning progress?</label>
+            <textarea name="q1" required></textarea>
+
+            <label for="q2">2) How confident are you in your technical skills?</label>
+            <textarea name="q2" required></textarea>
+
+            <label for="q3">3) Describe how you handle stress during interviews or exams.</label>
+            <textarea name="q3" required></textarea>
+
+            <label for="q4">4) How motivated are you to learn new technologies?</label>
+            <textarea name="q4" required></textarea>
+
+            <label for="q5">5) Describe a recent small success and how it made you feel.</label>
+            <textarea name="q5" required></textarea>
+
+            <label for="q6">6) How comfortable are you working in a team?</label>
+            <textarea name="q6" required></textarea>
+
+            <label for="q7">7) What worries you most about getting a job?</label>
+            <textarea name="q7" required></textarea>
+
+            <label for="q8">8) Which work environment energizes you the most?</label>
+            <textarea name="q8" required></textarea>
+
+            <label for="q9">9) How do you feel about feedback and criticism?</label>
+            <textarea name="q9" required></textarea>
+
+            <label for="q10">10) What are your top career goals for the next year?</label>
+            <textarea name="q10" required></textarea>
+
+            <div style="text-align:center;">
+                <button type="submit" class="btn">Submit Answers 🚀</button>
+            </div>
+        </form>
+
+        <div class="footer">
+            <a href="/dashboard" style="color: #e7f6ff;">⬅ Back to Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>
